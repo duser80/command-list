@@ -1,0 +1,46 @@
+Get-ExecutionPolicy
+Get-ExecutionPolicy -List
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
+git clone -b <branch-name> <repository-url>
+git status
+git config --get remote.origin.url
+git remote show origin
+
+git remote add origin https://github.com/duser80/wildlife.git
+git branch -M main
+git add .
+git commit -m "first commit"
+git push -u origin main
+
+npm install --global yarn
+brew install yarn
+choco install yarn
+yarn --version
+yarn --v
+yarn install
+
+vite or npm run dev
+vite --config path/to/config.js
+vite --port 4000
+npm run dev
+npm run build
+npm run preview
+npm create vite@latest
+
+
+nvm command list
+
+nvm ls
+nvm --v
+nvm list all
+nvm install <version>
+nvm use <version>
+nvm ls-remote
+nvm alias default <version>
+nvm uninstall <version>
+nvm current
+nvm exec <version> <command>
+nvm use system
+nvm --version
+nvm list available

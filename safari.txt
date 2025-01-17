@@ -1,0 +1,27 @@
+model SafariPackage {
+  id              Int             @id @default(autoincrement())
+  createdAt       DateTime        @default(now())
+  startFrom       DateTime?  
+  endTill         DateTime?
+  name            String          @db.VarChar(255)
+  campsite        String          @db.VarChar(255)
+  location        String?   
+  latitude        Decimal?
+  longitude       Decimal?
+  rating          Decimal?
+  month           Month?        @default(March)
+  season          Season?        @default(Summer)
+  state           State?        @default(Jharkhand)
+  image           String?
+  images          Image[] 
+  rivers          River[]
+  hotels          Hotel[] 
+  termConditions  TermCondition[]
+  payments        Payment[] 
+  day1            Json?
+  day2            Json?
+  day3            Json?
+  day4            Json?
+  enquiries      Enquiry[]      @relation("safariEnquiries")
+
+}

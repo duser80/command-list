@@ -1,0 +1,751 @@
+URL: /player/check/:account
+
+Method: GET
+
+Headers :
+Wtoken: provided from your side for verification use
+curl --location --request GET '{Wurl}/player/check/Testplayer' \    
+--header 'wtoken: {Wtoken}'
+
+URL: /transaction/balance/:account
+Method: GET
+
+Headers :
+Wtoken: provided from your side for verification use
+curl --location --request GET '{Wurl}/transaction/balance/Testplayer?gamecode={gamecode}' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'Wtoken: {Wtoken}'
+
+Request
+
+URL: /transaction/game/bet
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{Wurl}/transaction/game/bet' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {Wtoken}' \
+--data-urlencode 'account={account}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'gamehall={gamehall}' \
+--data-urlencode 'gamecode={gamecode}' \
+--data-urlencode 'roundid={roundid}' \
+--data-urlencode 'amount={amount}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'session={session}' \
+--data-urlencode 'platform={platform}' \
+
+
+URL: /transaction/game/endround
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --globoff '{{Wurl}}/transaction/game/endround' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {{Wtoken}}' \
+--data-urlencode 'account={{account}}' \
+--data-urlencode 'gamehall={{gamehall}}' \
+--data-urlencode 'gamecode={{gamecode}}' \
+--data-urlencode 'roundid={{roundid}}' \
+--data-urlencode 'data=[{"mtcode":"{{win1}}", "amount":20,"eventtime":"{{datetime}}","validbet":0},{"mtcode":"{{win2}}", "amount":10,"eventtime":"{{datetime}}","validbet":0}]' \
+--data-urlencode 'createTime={{currentDate}}' \
+--data-urlencode 'freegame=5' \
+--data-urlencode 'luckydraw=2' \
+--data-urlencode 'bonus=1' \
+--data-urlencode 'jackpot=1000' \
+--data-urlencode 'jackpotcontribution=0.086080' \
+--data-urlencode 'jackpotcontribution=0.031680' \
+--data-urlencode 'jackpotcontribution=0.007360' \
+--data-urlencode 'jackpotcontribution=0.002560' \
+--data-urlencode 'freeticket=true'
+
+
+
+URL: /transaction/game/rollout
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wUrl}/transaction/game/rollout' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wToken}' \
+--data-urlencode 'account={account}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'gamehall={gamehall}' \
+--data-urlencode 'gamecode={gamecode}' \
+--data-urlencode 'roundid={roundid}' \
+--data-urlencode 'amount={amount}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'session={session}'
+
+URL: /transaction/game/takeall
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/game/takeall' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wtoken}' \
+--data-urlencode 'account={account}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'gamehall={gamehall}' \
+--data-urlencode 'gamecode={gamecode}' \
+--data-urlencode 'roundid={roundid}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'session={session}'
+
+URL: /transaction/game/rollin
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location -g --request POST '{{wurl}}/transaction/game/rollin' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {{wtoken}}' \
+--data-urlencode 'account={{account}}' \
+--data-urlencode 'eventTime=' \
+--data-urlencode 'gamehall={{gamehall}}' \
+--data-urlencode 'gamecode={{takeall_gamecode}}' \
+--data-urlencode 'roundid={{takeall_round}}' \
+--data-urlencode 'validbet=10' \
+--data-urlencode 'bet=10' \
+--data-urlencode 'win=1010.3333' \
+--data-urlencode 'roomfee=0' \
+--data-urlencode 'amount=1000.3333' \
+--data-urlencode 'mtcode={{rollin_mtcode}}' \
+--data-urlencode 'createTime=' \
+--data-urlencode 'rake=10' \
+--data-urlencode 'gametype=fish'
+--data-urlencode 'tableid=1'
+
+URL: /transaction/game/debit
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/game/debit' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wtoken}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'gamehall={gamehall}' \
+--data-urlencode 'gamecode={gamecode}' \
+--data-urlencode 'roundid={roundid}' \
+--data-urlencode 'amount={amount}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'account={account}'
+
+URL: /transaction/game/credit
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/game/credit' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wtoken}' \
+--data-urlencode 'gamehall={gamehall}' \
+--data-urlencode 'gamecode={gamecode}' \
+--data-urlencode 'roundid={roundid}' \
+--data-urlencode 'amount={amount}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'account={account}'
+
+URL: /transaction/user/payoff
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/user/payoff' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wtoken}' \
+--data-urlencode 'amount={amount}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'remark={remark}' \
+--data-urlencode 'eventTime={eventTime}' \
+--data-urlencode 'account={account}' \
+--data-urlencode 'promoid={promoid}'
+
+
+URL: /transaction/game/refund
+
+Method: POST
+
+Headers :
+Content-Type:application/x-www-form-urlencoded
+Wtoken: provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/game/refund' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--header 'wtoken: {wtoken}' \
+--data-urlencode 'mtcode={mtcode}' \
+--data-urlencode 'account={account}' 
+
+URL: /transaction/game/bets
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use
+
+curl --location --request POST '{Wurl}/transaction/game/bets' \
+--header 'Content-Type: application/json' \
+--header 'wtoken: {Wtoken}' \
+--data-raw '{
+  "account": "{account1}",
+  "gamehall": "{gamehall}",
+  "gamecode": "{gamecode}",
+  "session": "{session}",
+  "genre": "{genre}" ,
+  "data": [
+    {
+      "mtcode": "{mtcode1}",
+      "amount": 10,
+      "roundid": "{round1}",
+      "eventtime": "2020-05-20T05:20:00-04:00"
+    },
+    {
+      "mtcode": "{mtcode2}",
+      "amount": 20,
+      "roundid": "{round2}",
+      "eventtime": "2020-05-20T05:20:00-04:00"
+    },
+    {
+      "mtcode": "{mtcode3}",
+      "amount": 30,
+      "roundid": "{round3}",
+      "eventtime": "2020-05-20T05:20:00-04:00"
+    }
+   
+  ],
+  "createTime": "2020-05-20T05:20:00-04:00"
+}'
+
+URL: /transaction/game/refunds
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use
+
+curl --location --request POST '{Wurl}/transaction/game/refunds' 
+--header 'Content-Type: application/json' 
+--header 'wtoken:{Wtoken}
+--data-raw '{
+    "mtcode": [
+        "{{mtcode1}}",
+        "{{mtcode2}}"
+    ]
+}'
+
+
+
+URL: /transaction/game/cancel 
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use
+
+
+curl --location --request POST '{Wurl}/transaction/game/cancel' 
+--header 'Content-Type: application/json' 
+--header 'wtoken:{Wtoken}
+--data-raw '{
+    "mtcode": [
+        "{{mtcode1}}"
+    ]
+}'
+
+URL: /transaction/game/wins
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use
+
+
+
+curl --location --request POST '{wurl}/transaction/game/wins' \
+--header 'Content-Type: application/json' \
+--header 'wtoken: {wtoken}' \
+--data-raw '{
+  "list": [
+    {
+      "account": "{account1}",
+      "eventtime": "2022-04-27T04:33:26-04:00",
+      "ucode": "{ucode1}",
+      "event": [
+        {
+          "mtcode": "{mtcode1}",
+          "amount": 10,
+          "validbet":10,
+          "roundid": "{round1}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        },
+        {
+          "mtcode": "{mtcode2}",
+          "amount": 20,
+          "validbet":20,
+          "roundid": "{round2}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        },
+        {
+          "mtcode": "{mtcode3}",
+          "amount": 30,
+          "validbet":30,
+          "roundid": "{round3}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        }
+      ]
+    },
+    {
+      "account": "{account2}",
+      "eventtime": "2022-04-27T04:33:26-04:00",
+      "ucode": "{ucode2}",
+      "event": [
+        {
+          "mtcode": "{mtcode4}",
+          "amount": 10,
+          "validbet":10,
+          "roundid": "{round4}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        },
+        {
+          "mtcode": "{mtcode5}",
+          "amount": 20,
+          "validbet":20,
+          "roundid": "{round5}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        },
+        {
+          "mtcode": "{mtcode6}",
+          "amount": 30,
+          "validbet":30,
+          "roundid": "{round6}",
+          "eventtime": "2022-04-27T04:33:26-04:00",
+          "gamecode": "{gamecode}",
+          "gamehall": "{gamehall}"
+        }
+      ]
+    }
+  ]
+}'
+
+
+URL: /transaction/game/amends 
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use\\
+
+
+
+curl --location --request POST '{wurl}/transaction/game/amends' \
+--header 'Content-Type: application/json' \
+--header 'wtoken: {wtoken}' \
+--data-raw '{
+  "list": [
+    {
+      "account": "{account1}",
+      "eventtime": "2019-12-13T08:39:08.906Z",
+      "amount": 20,
+      "action": "credit",
+      "ucode": "{ucode1}",
+      "event": [
+        {
+          "mtcode": "{mtcode1}",
+          "amount": 100,
+          "validbet": 55,
+          "action": "debit",
+          "roundid": "{round1}",
+          "eventtime": "2019-12-13T08:39:08.906Z",
+          "gamecode": "{gamecode}"
+        },
+        {
+          "mtcode": "{mtcode2}",
+          "amount": 120,
+          "validbet": 20,
+          "action": "credit",
+          "roundid": "{round2}",
+          "eventtime": "2019-12-13T08:39:08.906Z",
+          "gamecode": "{gamecode}"
+        }
+      ]
+    },
+    {
+      "account": "{account2}",
+      "eventtime": "2019-12-13T08:39:08.906Z",
+      "amount": 20,
+      "action": "debit",
+      "ucode": "{ucode2}",
+      "event": [
+        {
+          "mtcode": "{mtcode3}",
+          "amount": 100,
+          "validbet": 55,
+          "action": "debit",
+          "roundid": "{round3}",
+          "eventtime": "2019-12-13T08:39:08.906Z",
+          "gamecode": "{gamecode}"
+        },
+        {
+          "mtcode": "{mtcode4}",
+          "amount": 80,
+          "validbet": 20,
+          "action": "credit",
+          "roundid": "{round4}",
+          "eventtime": "2019-12-13T08:39:08.906Z",
+          "gamecode": "{gamecode}"
+        }
+      ]
+    }
+  ]
+}'
+
+
+
+URL: /transaction/game/amend
+
+Method: POST
+
+Headers :
+Content-Type:application/json
+Wtoken:provided from your side for verification use
+
+curl --location --request POST '{wurl}/transaction/game/amends' \
+--header 'Content-Type: application/json' \
+--header 'wtoken: {wtoken}' \
+--data-raw '{
+    "account": "{account1}",
+    "gamehall": "xxx",
+    "gamecode": "gamecode",
+    "action": "credit",
+    "amount": 10,
+    "createTime": "2016-01-02T15:04:05-04:00",
+    "data": [
+        {
+            "mtcode":"{mtcode1}",
+            "amount":20,
+            "validbet":5,
+            "roundid":"{round1}",
+            "eventtime":"2016-01-02T15:04:0504:00",
+            "action":"credit"
+        },
+        {
+            "mtcode":"{mtcode2}",
+            "amount":10,
+            "validbet":5,
+            "roundid":"{round2}",
+            "eventtime":"2016-01-02T15:04:0504:00",
+            "action":"debit"
+        }
+    ]
+}'
+
+
+URL: /gameboy/ping
+
+Method: GET
+
+
+curl --location -g --request GET "{{Host}}/gameboy/ping" \
+--header "Authorization: {{AuthToken}}"
+
+URL: /gameboy/player/sw/lobbylink
+
+Method: POST
+curl --location -g --request POST "{{Host}}/gameboy/player/sw/lobbylink" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--header "Authorization: {{AuthToken}}" \
+--data-urlencode "account={{account}}" \
+--data-urlencode "lang=zh-cn" \
+--data-urlencode "session={{session}}" \
+--data-urlencode "app=N" \
+--data-urlencode "detect=N"\
+
+
+URL: /gameboy/player/sw/gamelink
+
+Method: POST
+curl --location -g --request POST "{{Host}}/gameboy/player/sw/gamelink" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--header "Authorization: {{AuthToken}}" \
+--data-urlencode "account={{account}}" \
+--data-urlencode "gamehall={{gamehall}}" \
+--data-urlencode "gamecode={{gamecode}}" \
+--data-urlencode "gameplat=web" \
+--data-urlencode "lang=zh-cn"  \
+--data-urlencode "session={{session}}" \
+--data-urlencode "app=N" \
+--data-urlencode "detect=N"
+--data-urlencode "gamesite={{gamesite URL}}/"
+
+URL: /gameboy/game/halls
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/game/halls" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/game/list/:gamehall
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/game/list/{{gamehall}}" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/order/view
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/order/view?starttime=2022-09-13T00:00:00-04:00&endtime=2022-09-14T00:00:00-04:00&page=1&account={{account}}&pagesize=500" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--header "Authorization: {{AuthToken}}" \
+
+URL: /gameboy/order/record
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/order/record?gamecode={{gamecode}}&gamehall={{gamehall}}&roundid={{roundid}}" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/report/player
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/report/player?starttime=2022-09-30T00:00:20-04:00&endtime=2022-09-30T23:59:59.999-04:00&groupby=hour&page=1&pagesize=500&gametype=" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: gameboy/report/player/live
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/report/player/live?starttime=2022-09-30T00:00:20-04:00&endtime=2022-09-30T23:59:59.999-04:00&groupby=hour&page=1&pagesize=500" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/report/ss/all/live
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/report/ss/all/live?starttime=2022-09-01T00:00:00-04:00&endtime=2022-09-26T23:59:59.999-04:00&groupby=day" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/report/ss/live
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/report/ss/live?starttime=2023-08-09T00:00:00-04:00&endtime=2023-08-09T23:59:59.999-04:00&groupby=day&gamecode=GINKGO01&page=1&pagesize=500"\
+--header"Authorization:{{AuthToken}}"\
+--header"Content-Type:application/x-www-form-urlencoded"
+
+
+URL: /gameboy/report/ss
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/report/ss?starttime=2022-09-30T00:00:00-04:00&endtime=2022-09-30T23:59:59.999-04:00&groupby=day&page=1&pagesize=2000&gametype=table" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+
+URL: /gameboy/report/ss/all
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/report/ss/all?starttime=2022-09-01T00:00:00-04:00&endtime=2022-09-26T23:59:59.999-04:00&groupby=day" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/order/summary
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/order/summary?starttime=2022-09-01T00:00:00-04:00&endtime=2022-09-02T00:00:00-04:00&account={{account}}" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/player/logout
+
+Method: POST
+curl --location -g --request POST "{{Host}}/gameboy/player/logout" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--header "Authorization: {{AuthToken}}" \
+--data-urlencode "account={{account}}"
+
+URL: /gameboy/to/logout/all
+
+Method: POST
+curl --location -g --request POST "{{Host}}/gameboy/to/logout/all" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--data-urlencode "isall=false" \
+--data-urlencode "account={{sub-agent}}"
+
+URL: /gameboy/order/detail/v2
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/order/detail/v2?roundid={{roundid}}&account={{account}}&gamecode={{gamecode}}&gamehall={{gamehall}}&lang=zh-tw&gametype=" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/promo/payoff/list
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/promo/payoff/list?starttime=2022-09-01T00:00:00-04:00&endtime=2022-09-02T00:00:00-04:00&page=1&pagesize=500" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+
+URL: /gameboy/game/jackpot
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/game/jackpot" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+
+
+URL: /gameboy/player/sw/token/:account
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/player/sw/token/{{account}}" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/player/sw/mslink
+
+Method: POST
+
+curl --location -g --request POST "{{Host}}/gameboy/player/sw/lobbylink" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--header "Authorization: {{AuthToken}}" \
+--data-urlencode "account={{account}}" \
+--data-urlencode "lang=zh-cn"
+
+URL: /gameboy/report/parent/point
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/report/parent/point?starttime=2022-11-11T00:00:00-04:00&endtime=2022-11-12T00:00:00-04:00&groupby=day&page=1&pagesize=500&parentaccount=" \
+--header "Authorization: {{AuthToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+
+URL: /gameboy/report/player/action
+
+Method: GET
+
+curl --location -g --request GET '{{Host}}/gameboy/report/player/action?starttime=2022-10-07T00:00:00-04:00&endtime=2022-10-08T00:00:00-04:00&page=1&pagesize=500&parentaccount=&account={{account}}&pointtype=' \
+--header 'Authorization: {{AuthToken}}' \
+--header 'Content-Type: application/x-www-form-urlencoded'
+
+URL: /gameboy/report/player/state
+
+Method: GET
+curl --location -g --request GET '{{Host}}/gameboy/report/player/state?page=1&pagesize=500&parentaccount=&account={{account}}' \
+--header 'Authorization: {{AuthToken}}' \
+--header 'Content-Type: application/x-www-form-urlencoded'
+
+URL: /gameboy/freeticket/parent/players/summary
+
+Method: GET
+
+curl --location -g --request GET '{{Host}}/gameboy/freeticket/parent/players/summary?starttime=2022-11-01T00:00:00-04:00&endtime=2022-11-30T00:00:00-04:00&groupby=day&page=1&pagesize=500&parentaccount=&account={{account}}&gamecode&tickettype&giventype&gametype' \
+--header 'Authorization: {{AuthToken}}' \
+--header 'Content-Type: application/x-www-form-urlencoded'
+
+URL: /gameboy/report/freeticket/analytics
+
+Method: GET
+curl --location -g --request GET '{{Host}}/gameboy/report/freeticket/analytics?starttime=2022-09-01T00:00:00-04:00&endtime=2022-11-01T00:00:00-04:00&groupby=month&page=1&pagesize=500&parentaccount=&account={{account}}&tickettype&giventype' \
+--header 'Authorization: {{AuthToken}}' \
+--header 'Content-Type: application/x-www-form-urlencoded'
+
+URL: /gameboy/player/lotto/balance/{account}
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/player/lotto/balance/{{account}}" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/order/record/lotto
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/order/record/lotto?starttime=2022-09-27T00:00:00-04:00&endtime=2022-09-28T00:00:00-04:00&account={{account}}" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+
+URL: /gameboy/order/view/lotto
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/order/view/lotto?starttime=2022-09-27T00:00:00-04:00&endtime=2022-09-28T00:00:00-04:00&account={{account}}" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+
+URL: /gameboy/order/view/lotto/byfinaltime
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/order/view/lotto?starttime=2022-09-27T00:00:00-04:00&endtime=2022-09-28T00:00:00-04:00&account={{account}}" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/report/player/lotto
+
+Method: GET
+curl --location -g --request GET "{{Host}}/gameboy/report/player/lotto?starttime=2022-01-01T00:00:00.0-04:00&endtime=2022-03-31T23:59:59.999-04:00&groupby=year&page=1&pagesize=2000&account" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
+URL: /gameboy/report/ss/lotto
+
+Method: GET
+
+curl --location -g --request GET "{{Host}}/gameboy/report/ss/lotto?starttime=2022-01-01T00:00:00-04:00&endtime=2022-06-30T00:00:00-04:00&groupby=month&page=1&pagesize=2000" \
+--header "Authorization: {{SSToken}}" \
+--header "Content-Type: application/x-www-form-urlencoded"
+
